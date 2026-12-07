@@ -33,8 +33,7 @@ begin
     raise exception 'Missing RPC public.atlas_simulate_debit(uuid,numeric,text,uuid)';
   end if;
 
-  if not has_function_privilege('anon', 'public.atlas_simulate_debit(uuid,numeric,text,uuid)', 'EXECUTE')
-     = false then
+  if has_function_privilege('anon', 'public.atlas_simulate_debit(uuid,numeric,text,uuid)', 'EXECUTE') then
     raise exception 'anon must not have EXECUTE on atlas_simulate_debit';
   end if;
 
